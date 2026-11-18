@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Образовательный проект</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+    <main class="main-container">
+        <div class="main-card">
+            <h1>Образовательный проект</h1>
+
+            <p>
+                Онлайн-обучение программированию и цифровым навыкам.
+            </p>
+
+            <a href="{{ url_for('login') }}" class="main-button">
+                Войти в личный кабинет
+            </a>
+        </div>
+    </main>
+
+</body>
+</html>

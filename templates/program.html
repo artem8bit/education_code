@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ program.course_name }} — Редактор программы</title>
+
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+    <main class="admin-container">
+
+        <header class="admin-header">
+            <div>
+                <h1>{{ program.course_name }}</h1>
+                <p>Редактор программы обучения</p>
+            </div>
+
+            <a href="{{ url_for('student_profile', student_id=program.student_id) }}" class="logout-button">
+                Назад к ученику
+            </a>
+        </header>
+
+        {% with messages = get_flashed_messages() %}
+        {% if messages %}
+        {% for message in messages %}
+        <div class="flash-message">
+            {{ message }}
+        </div>
+        {% endfor %}
+        {% endif %}
+        {% endwith %}
+
+        <!-- Информация о программе -->
+        <section class="student-profile-card">
+
+            <div class="student-profile-heading">
+                <div class="student-avatar">
+                    {{ program.course_name[0]|upper }}
+                </div>
+
+                <div>
+                    <h2>{{ program.course_name }}</h2>
+                    <p>Ученик: {{ program.student_name }}</p>
+                </div>
+            </div>
+
+            <div class="student-profile-details">
+
+                <div class="profile-detail">
+                    <span>Статус программы</span>
+                    <strong>
+                        {% if program.status == 'active' %}
+                        Активна
+                        {% else %}
+                        Завершена
+                        {% endif %}
+                    </strong>
+                </div>
+
+                <div class="profile-detail">
+                    <span>Дата начала</span>
+                    <strong>{{ program.started_at }}</strong>
+                </div>
+
+                <div class="profile-detail">
+                    <span>ID программы</span>
+                    <strong>{{ program.id }}</strong>
+                </div>
+
+            </div>
+
+        </section>
+
+        <!-- Учебные темы -->
+        <section class="students-section">
+
+            <div class="students-header">
+                <div>
+                    <h2>Учебная программа</h2>
+                    <p>Темы и последовательность обучения</p>
+                </div>
+            </div>
+
+            {% if topics %}
+
+            <div class="program-topics-list">
+
+                {% for topic in topics %}
+
+                <article class="program-topic-card">
+
+                    <div class="program-topic-info">
+
+                        <h3>{{ loop.index }}. {{ topic.title }}</h3>
+
+                        {% if topic.description %}
+                        <p>{{ topic.description }}</p>
+                        {% else %}
+                        <p>Описание пока не добавлено.</p>
+                        {% endif %}
+
+                    </div>
+
+                    <div class="program-topic-status">
+
+                        {% if topic.availability == 'locked' %}
+                        <span class="program-status locked">Закрыта</span>
+                        {% else %}
+                        <span class="program-status active">Открыта</span>
+                        {% endif %}
+
+                        {% if topic.progress == 'not_started' %}
+                        <span class="program-status">Не начата</span>
+                        {% elif topic.progress == 'in_progress' %}
+                        <span class="program-status active">В процессе</span>
+                        {% else %}
+                        <span class="program-status completed">Завершена</span>
+                        {% endif %}
+
+                    </div>
+
+                    <details class="topic-edit-details">
+                        <summary>Редактировать тему</summary>
+
+                        <form action="{{ url_for('edit_topic', topic_id=topic.id) }}" method="POST"
+                            class="student-form-container">
+
+                            <div class="form-group">
+                                <label for="title-{{ topic.id }}">Название темы</label>
+                                <input type="text" id="title-{{ topic.id }}" name="title" value="{{ topic.title }}"
+                                    required>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="description-{{ topic.id }}">Описание темы</label>
+                                <textarea id="description-{{ topic.id }}"
+                                    name="description">{{ topic.description or '' }}</textarea>
+                            </div>
+
+                            <button type="submit" class="add-student-button">
+                                Сохранить изменения
+                            </button>
+
+                        </form>
+                    </details>
+
+                    <div class="topic-availability-control">
+
+                        <div class="topic-move-controls">
+
+                            {% if not loop.first %}
+                            <form action="{{ url_for('move_topic', topic_id=topic.id) }}" method="POST">
+                                <input type="hidden" name="direction" value="up">
+                                <button type="submit" class="logout-button">
+                                    ↑ Выше
+                                </button>
+                            </form>
+                            {% endif %}
+
+                            {% if not loop.last %}
+                            <form action="{{ url_for('move_topic', topic_id=topic.id) }}" method="POST">
+                                <input type="hidden" name="direction" value="down">
+                                <button type="submit" class="logout-button">
+                                    ↓ Ниже
+                                </button>
+                            </form>
+                            {% endif %}
+
+                        </div>
+
+                        <form action="{{ url_for('update_topic_availability', topic_id=topic.id) }}" method="POST">
+
+                            {% if topic.availability == 'locked' %}
+                            <input type="hidden" name="availability" value="open">
+                            <button type="submit" class="open-program-button">
+                                Открыть тему
+                            </button>
+                            {% else %}
+                            <input type="hidden" name="availability" value="locked">
+                            <button type="submit" class="logout-button">
+                                Закрыть тему
+                            </button>
+                            {% endif %}
+
+                        </form>
+
+                    </div>
+
+                </article>
+
+                {% endfor %}
+
+            </div>
+
+            {% else %}
+
+            <div class="empty-students">
+                <h3>Пока нет учебных тем</h3>
+                <p>
+                    Добавь первую тему, чтобы сформировать
+                    индивидуальную программу обучения.
+                </p>
+            </div>
+
+            {% endif %}
+
+        </section>
+
+        <!-- Добавление темы -->
+        <section class="students-section">
+
+            <div class="students-header">
+                <div>
+                    <h2>Добавить тему</h2>
+                    <p>Создание нового этапа обучения</p>
+                </div>
+            </div>
+
+            <form action="{{ url_for('add_topic', program_id=program.id) }}" method="POST"
+                class="student-form-container">
+
+                <div class="form-group">
+                    <label for="title">Название темы</label>
+
+                    <input type="text" id="title" name="title" placeholder="Например, Переменные и типы данных"
+                        required>
+                </div>
+
+                <div class="form-group">
+                    <label for="description">Описание темы</label>
+
+                    <textarea id="description" name="description"
+                        placeholder="Краткое описание того, что ученик изучит"></textarea>
+                </div>
+
+                <button type="submit" class="add-student-button">
+                    Добавить тему
+                </button>
+
+            </form>
+
+        </section>
+
+    </main>
+
+</body>
+
+</html>
