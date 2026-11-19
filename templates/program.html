@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ru">
 
@@ -19,7 +20,7 @@
                 <p>Редактор программы обучения</p>
             </div>
 
-            <a href="{{ url_for('student_profile', student_id=program.student_id) }}" class="logout-button">
+            <a href="{{ url_for('students.student_profile', student_id=program.student_id) }}" class="logout-button">
                 Назад к ученику
             </a>
         </header>
@@ -117,8 +118,10 @@
                         <span class="program-status">Не начата</span>
                         {% elif topic.progress == 'in_progress' %}
                         <span class="program-status active">В процессе</span>
-                        {% else %}
+                        {% elif topic.progress == 'completed' %}
                         <span class="program-status completed">Завершена</span>
+                        {% else %}
+                        <span class="program-status">Статус не определён</span>
                         {% endif %}
 
                     </div>
@@ -126,7 +129,7 @@
                     <details class="topic-edit-details">
                         <summary>Редактировать тему</summary>
 
-                        <form action="{{ url_for('edit_topic', topic_id=topic.id) }}" method="POST"
+                        <form action="{{ url_for('programs.edit_topic', topic_id=topic.id) }}" method="POST"
                             class="student-form-container">
 
                             <div class="form-group">
@@ -153,7 +156,7 @@
                         <div class="topic-move-controls">
 
                             {% if not loop.first %}
-                            <form action="{{ url_for('move_topic', topic_id=topic.id) }}" method="POST">
+                            <form action="{{ url_for('programs.move_topic', topic_id=topic.id) }}" method="POST">
                                 <input type="hidden" name="direction" value="up">
                                 <button type="submit" class="logout-button">
                                     ↑ Выше
@@ -162,7 +165,7 @@
                             {% endif %}
 
                             {% if not loop.last %}
-                            <form action="{{ url_for('move_topic', topic_id=topic.id) }}" method="POST">
+                            <form action="{{ url_for('programs.move_topic', topic_id=topic.id) }}" method="POST">
                                 <input type="hidden" name="direction" value="down">
                                 <button type="submit" class="logout-button">
                                     ↓ Ниже
@@ -172,7 +175,8 @@
 
                         </div>
 
-                        <form action="{{ url_for('update_topic_availability', topic_id=topic.id) }}" method="POST">
+                        <form action="{{ url_for('programs.update_topic_availability', topic_id=topic.id) }}"
+                            method="POST">
 
                             {% if topic.availability == 'locked' %}
                             <input type="hidden" name="availability" value="open">
@@ -220,20 +224,20 @@
                 </div>
             </div>
 
-            <form action="{{ url_for('add_topic', program_id=program.id) }}" method="POST"
+            <form action="{{ url_for('programs.add_topic', program_id=program.id) }}" method="POST"
                 class="student-form-container">
 
                 <div class="form-group">
-                    <label for="title">Название темы</label>
+                    <label for="new-topic-title">Название темы</label>
 
-                    <input type="text" id="title" name="title" placeholder="Например, Переменные и типы данных"
-                        required>
+                    <input type="text" id="new-topic-title" name="title"
+                        placeholder="Например, Переменные и типы данных" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="description">Описание темы</label>
+                    <label for="new-topic-description">Описание темы</label>
 
-                    <textarea id="description" name="description"
+                    <textarea id="new-topic-description" name="description"
                         placeholder="Краткое описание того, что ученик изучит"></textarea>
                 </div>
 

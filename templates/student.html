@@ -1,177 +1,188 @@
-<!DOCTYPE html>
-<html lang="ru">
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Профиль ученика</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
+{% extends "base.html" %}
 
-<body>
+{% block title %}Профиль ученика — {{ student.name }}{% endblock %}
 
-    <main class="admin-container">
+{% block content %}
 
-        <header class="admin-header">
-            <div>
-                <h1>Профиль ученика</h1>
-                <p>Управление обучением</p>
-            </div>
+<main class="admin-container">
 
-            <a href="{{ url_for('admin') }}" class="logout-button">
-                Назад к ученикам
-            </a>
-        </header>
-
-        {% with messages = get_flashed_messages() %}
-        {% if messages %}
-        {% for message in messages %}
-        <div class="flash-message">
-            {{ message }}
+    <header class="admin-header">
+        <div>
+            <h1>Профиль ученика</h1>
+            <p>Управление обучением</p>
         </div>
-        {% endfor %}
+
+        <a href="{{ url_for('admin.admin') }}" class="logout-button">
+            Назад к ученикам
+        </a>
+    </header>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="flash-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
         {% endif %}
-        {% endwith %}
+    {% endwith %}
 
-        <!-- Профиль ученика -->
-        <section class="student-profile-card">
+    <!-- Профиль ученика -->
+    <section class="student-profile-card">
 
-            <div class="student-profile-heading">
-                <div class="student-avatar">
-                    {{ student.name[0]|upper }}
-                </div>
-
-                <div>
-                    <h2>{{ student.name }}</h2>
-                    <p>Ученик образовательной платформы</p>
-                </div>
+        <div class="student-profile-heading">
+            <div class="student-avatar">
+                {{ student.name[0]|upper }}
             </div>
 
-            <div class="student-profile-details">
-
-                <div class="profile-detail">
-                    <span>Имя ученика</span>
-                    <strong>{{ student.name }}</strong>
-                </div>
-
-                <div class="profile-detail">
-                    <span>Логин</span>
-                    <strong>{{ student.username }}</strong>
-                </div>
-
-                <div class="profile-detail">
-                    <span>ID аккаунта</span>
-                    <strong>{{ student.id }}</strong>
-                </div>
-
-                <div class="profile-detail">
-                    <span>Дата создания</span>
-                    <strong>{{ student.created_at }}</strong>
-                </div>
-
+            <div>
+                <h2>{{ student.name }}</h2>
+                <p>Ученик образовательной платформы</p>
             </div>
-        </section>
+        </div>
 
-        <!-- Программы обучения -->
-        <section class="students-section">
+        <div class="student-profile-details">
 
-            <div class="students-header">
-                <div>
-                    <h2>Программы обучения</h2>
-                    <p>Индивидуальные программы ученика</p>
-                </div>
+            <div class="profile-detail">
+                <span>Имя ученика</span>
+                <strong>{{ student.name }}</strong>
             </div>
 
-            {% if programs %}
+            <div class="profile-detail">
+                <span>Логин</span>
+                <strong>{{ student.username }}</strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>ID аккаунта</span>
+                <strong>{{ student.id }}</strong>
+            </div>
+
+            <div class="profile-detail">
+                <span>Дата создания</span>
+                <strong>{{ student.created_at }}</strong>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- Программы обучения -->
+    <section class="students-section">
+
+        <div class="students-header">
+            <div>
+                <h2>Программы обучения</h2>
+                <p>Индивидуальные программы ученика</p>
+            </div>
+        </div>
+
+        {% if programs %}
 
             <div class="student-programs-list">
 
                 {% for program in programs %}
 
-                <article class="student-program-card">
+                    <article class="student-program-card">
 
-                    <div class="student-program-info">
+                        <div class="student-program-info">
 
-                        <h3>{{ program.course_name }}</h3>
+                            <h3>{{ program.course_name }}</h3>
 
-                        {% if program.course_description %}
-                        <p>{{ program.course_description }}</p>
-                        {% else %}
-                        <p>Индивидуальная программа обучения</p>
-                        {% endif %}
-
-                        <div class="student-program-meta">
-
-                            {% if program.status == 'active' %}
-                            <span class="program-status active">
-                                Активна
-                            </span>
+                            {% if program.course_description %}
+                                <p>{{ program.course_description }}</p>
                             {% else %}
-                            <span class="program-status completed">
-                                Завершена
-                            </span>
+                                <p>Индивидуальная программа обучения</p>
                             {% endif %}
 
-                            <span>
-                                Начало: {{ program.started_at }}
-                            </span>
+                            <div class="student-program-meta">
+
+                                {% if program.status == 'active' %}
+                                    <span class="program-status active">
+                                        Активна
+                                    </span>
+                                {% elif program.status == 'completed' %}
+                                    <span class="program-status completed">
+                                        Завершена
+                                    </span>
+                                {% else %}
+                                    <span class="program-status">
+                                        Статус не определён
+                                    </span>
+                                {% endif %}
+
+                                <span>
+                                    Начало: {{ program.started_at }}
+                                </span>
+
+                            </div>
 
                         </div>
 
-                    </div>
+                        <a href="{{ url_for('programs.program_editor', program_id=program.id) }}"
+                           class="open-program-button">
+                            Открыть программу →
+                        </a>
 
-                    <a href="{{ url_for('program_editor', program_id=program.id) }}" class="open-program-button">
-                        Открыть программу →
-                    </a>
-
-                </article>
+                    </article>
 
                 {% endfor %}
 
             </div>
 
-            {% else %}
+        {% else %}
 
             <div class="empty-students">
                 <h3>Пока нет программ обучения</h3>
                 <p>Создай первую индивидуальную программу для ученика.</p>
             </div>
 
-            {% endif %}
+        {% endif %}
 
-            <!-- Создание программы -->
-            <form action="{{ url_for('add_student_course', student_id=student.id) }}" method="POST"
-                class="student-form-container">
+        <!-- Создание программы -->
+        <form
+            action="{{ url_for('students.add_student_course', student_id=student.id) }}"
+            method="POST"
+            class="student-form-container"
+        >
 
-                <h3>Создать программу</h3>
+            <h3>Создать программу</h3>
 
-                <div class="form-group">
-                    <label for="course_name">
-                        Название направления
-                    </label>
+            <div class="form-group">
+                <label for="course-name">
+                    Название направления
+                </label>
 
-                    <input type="text" id="course_name" name="course_name" placeholder="Например, Python" required>
-                </div>
+                <input
+                    type="text"
+                    id="course-name"
+                    name="course_name"
+                    placeholder="Например, Python"
+                    required
+                >
+            </div>
 
-                <div class="form-group">
-                    <label for="course_description">
-                        Описание программы
-                    </label>
+            <div class="form-group">
+                <label for="course-description">
+                    Описание программы
+                </label>
 
-                    <textarea id="course_description" name="course_description"
-                        placeholder="Краткое описание обучения"></textarea>
-                </div>
+                <textarea
+                    id="course-description"
+                    name="course_description"
+                    placeholder="Краткое описание обучения"
+                ></textarea>
+            </div>
 
-                <button type="submit" class="add-student-button">
-                    Создать программу
-                </button>
+            <button type="submit" class="add-student-button">
+                Создать программу
+            </button>
 
-            </form>
+        </form>
 
-        </section>
+    </section>
 
-    </main>
+</main>
 
-</body>
-
-</html>
+{% endblock %}

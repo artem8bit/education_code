@@ -1,722 +1,350 @@
+/* DIGITAL ATELIER — единая компактная таблица стилей */
 
-/* ========================================
-   DIGITAL ATELIER
-   Образовательная платформа
-   ======================================== */
-
-/* ---------- Базовые настройки ---------- */
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
-
+/* Токены */
 :root {
-    --color-background: #F5F0E6;
-    --color-surface: #FFFEFA;
-    --color-surface-soft: #F0EADF;
-
-    --color-primary: #176B68;
-    --color-primary-hover: #105653;
-    --color-primary-light: #E1EFEB;
-
-    --color-olive: #87966B;
-    --color-olive-light: #E9EDDF;
-
-    --color-sand: #D7A66E;
-    --color-sand-light: #F5E8D5;
-
-    --color-coral: #D77B65;
-    --color-coral-light: #F8E9E3;
-
-    --color-text: #493B35;
-    --color-text-secondary: #81766B;
-    --color-border: #E7DED0;
-
-    --color-error: #A84F43;
-    --color-error-bg: #F8E9E3;
-
-    --shadow-card: 0 12px 35px rgba(73, 59, 53, 0.07);
-    --shadow-hover: 0 16px 40px rgba(73, 59, 53, 0.11);
-
-    --radius-card: 22px;
+    --bg: #F5F0E6;
+    --surface: #FFFEFA;
+    --surface-soft: #F0EADF;
+    --primary: #176B68;
+    --primary-hover: #105653;
+    --primary-light: #E1EFEB;
+    --olive: #87966B;
+    --olive-light: #E9EDDF;
+    --sand: #D7A66E;
+    --sand-light: #F5E8D5;
+    --coral: #D77B65;
+    --coral-light: #F8E9E3;
+    --text: #493B35;
+    --text-muted: #81766B;
+    --border: #E7DED0;
+    --error: #A84F43;
+    --error-bg: #F8E9E3;
+    --radius-sm: 10px;
     --radius-input: 12px;
-    --radius-button: 12px;
+    --radius-card: 22px;
+    --shadow: 0 12px 35px rgba(73, 59, 53, .07);
+    --shadow-hover: 0 16px 40px rgba(73, 59, 53, .11);
+    --ease: .2s ease;
+    --container: 1100px;
 }
 
+/* Сброс и базовые элементы */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { min-width: 320px; scroll-behavior: smooth; }
 body {
-    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI",
-                 Roboto, Arial, sans-serif;
-
-    background-color: var(--color-background);
-    color: var(--color-text);
-
     min-height: 100vh;
-    line-height: 1.6;
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
 }
-
-/* ---------- Главная страница ---------- */
-
-.main-container {
-    min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 24px;
+button, input, textarea, select { font: inherit; }
+a { color: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button:focus-visible, a:focus-visible, input:focus-visible,
+textarea:focus-visible, select:focus-visible {
+    outline: 3px solid rgba(23, 107, 104, .25);
+    outline-offset: 3px;
 }
+::selection { background: var(--primary-light); color: var(--primary); }
 
-.main-card {
-    width: 100%;
-    max-width: 560px;
-
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 28px;
-
-    padding: 64px 48px;
-    text-align: center;
-
-    box-shadow: var(--shadow-card);
-}
-
-.main-card h1 {
-    font-size: 36px;
-    font-weight: 700;
-    line-height: 1.2;
-    letter-spacing: -1.2px;
-
-    color: var(--color-text);
-    margin-bottom: 20px;
-}
-
-.main-card p {
-    font-size: 17px;
-    line-height: 1.7;
-    color: var(--color-text-secondary);
-
-    margin-bottom: 36px;
-}
-
-.main-button {
+/* Общие кнопки */
+.main-button, .add-student-button, .open-program-button,
+.student-form-container button, .login-card button,
+.logout-button, .cancel-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-
-    padding: 15px 28px;
-
-    background-color: var(--color-primary);
-    color: #FFFFFF;
-
+    gap: 8px;
+    min-height: 44px;
+    padding: 11px 20px;
+    border: 1px solid transparent;
+    border-radius: var(--radius-input);
     text-decoration: none;
-    font-size: 15px;
+    font-size: 14px;
     font-weight: 600;
+    line-height: 1.3;
+    cursor: pointer;
+    transition: background-color var(--ease), border-color var(--ease),
+                box-shadow var(--ease), transform var(--ease);
+}
+.main-button, .add-student-button, .open-program-button,
+.student-form-container button, .login-card button {
+    background: var(--primary);
+    color: #fff;
+}
+.main-button:hover, .add-student-button:hover, .open-program-button:hover,
+.student-form-container button:hover, .login-card button:hover {
+    background: var(--primary-hover);
+    box-shadow: 0 6px 16px rgba(23, 107, 104, .16);
+}
+.main-button:active, .add-student-button:active, .open-program-button:active,
+.student-form-container button:active, .login-card button:active {
+    transform: translateY(1px);
+}
+.logout-button {
+    background: var(--primary-light);
+    color: var(--primary);
+    border-color: #C9DFD8;
+}
+.logout-button:hover { background: #D2E6DF; }
+.cancel-button {
+    background: var(--surface-soft);
+    color: var(--text);
+    border-color: var(--border);
+}
+.cancel-button:hover { background: #EAE2D6; border-color: #D5C8B7; }
 
-    border-radius: var(--radius-button);
-    border: none;
-
-    transition: background-color 0.2s ease,
-                transform 0.2s ease,
-                box-shadow 0.2s ease;
+/* Уведомления */
+.flash-message {
+    margin-bottom: 20px;
+    padding: 12px 16px;
+    border: 1px solid #EFD3CA;
+    border-radius: var(--radius-sm);
+    background: var(--error-bg);
+    color: var(--error);
+    font-size: 14px;
 }
 
-.main-button:hover {
-    background-color: var(--color-primary-hover);
-    transform: translateY(-2px);
-    box-shadow: 0 7px 18px rgba(23, 107, 104, 0.2);
-}
-
-/* ---------- Страница входа ---------- */
-
-.login-container {
-    min-height: 100vh;
+/* Главная */
+.main-container, .login-container {
     display: flex;
     align-items: center;
     justify-content: center;
+    min-height: 100vh;
     padding: 24px;
 }
+.main-card, .login-card, .welcome-card, .student-profile-card,
+.student-form-container {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    box-shadow: var(--shadow);
+}
+.main-card {
+    width: 100%;
+    max-width: 560px;
+    padding: 64px 48px;
+    border-radius: 28px;
+    text-align: center;
+}
+.main-card h1 {
+    margin-bottom: 20px;
+    font-size: 36px;
+    line-height: 1.2;
+    letter-spacing: -1.2px;
+}
+.main-card p {
+    margin-bottom: 36px;
+    color: var(--text-muted);
+    font-size: 17px;
+    line-height: 1.7;
+}
+.main-button { min-height: 48px; padding: 14px 28px; font-size: 15px; }
 
+/* Вход */
 .login-card {
     width: 100%;
     max-width: 420px;
-
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-
     padding: 42px;
-
-    box-shadow: var(--shadow-card);
+    border-radius: var(--radius-card);
 }
-
 .login-card h1 {
-    font-size: 28px;
-    font-weight: 700;
-    letter-spacing: -0.7px;
-
-    color: var(--color-text);
     margin-bottom: 30px;
+    font-size: 28px;
+    letter-spacing: -.7px;
 }
-
-.login-card form {
+.login-card form, .student-form-container form {
     display: flex;
     flex-direction: column;
     gap: 18px;
 }
-
-.login-card label {
+.login-card label, .student-form-container label {
     display: block;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--color-text);
-
     margin-bottom: 7px;
-}
-
-.login-card input {
-    width: 100%;
-    padding: 13px 15px;
-
-    background-color: #FBF9F4;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-input);
-
-    font-family: inherit;
-    font-size: 15px;
-    color: var(--color-text);
-
-    outline: none;
-    transition: border-color 0.2s ease,
-                box-shadow 0.2s ease;
-}
-
-.login-card input:focus {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(23, 107, 104, 0.11);
-}
-
-.login-card input::placeholder {
-    color: #AAA196;
-}
-
-.login-card button {
-    width: 100%;
-    padding: 14px;
-
-    margin-top: 8px;
-
-    background-color: var(--color-primary);
-    color: #FFFFFF;
-
-    border: none;
-    border-radius: var(--radius-button);
-
-    font-family: inherit;
-    font-size: 15px;
-    font-weight: 600;
-
-    cursor: pointer;
-
-    transition: background-color 0.2s ease,
-                transform 0.2s ease;
-}
-
-.login-card button:hover {
-    background-color: var(--color-primary-hover);
-    transform: translateY(-1px);
-}
-
-/* ---------- Сообщения об ошибках ---------- */
-
-.flash-message {
-    padding: 12px 15px;
-    margin-bottom: 20px;
-
-    background-color: var(--color-error-bg);
-    color: var(--color-error);
-
-    border: 1px solid #EFD3CA;
-    border-radius: 10px;
-
+    color: var(--text);
     font-size: 14px;
+    font-weight: 600;
 }
+.login-card input, .student-form-container input,
+.student-form-container textarea {
+    width: 100%;
+    min-height: 46px;
+    padding: 12px 15px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-input);
+    outline: none;
+    background: #FBF9F4;
+    color: var(--text);
+    font: inherit;
+    font-size: 15px;
+    transition: border-color var(--ease), box-shadow var(--ease);
+}
+.login-card input:focus, .student-form-container input:focus,
+.student-form-container textarea:focus {
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(23, 107, 104, .11);
+    background: var(--surface);
+}
+.login-card input::placeholder, .student-form-container input::placeholder,
+.student-form-container textarea::placeholder { color: #AAA196; }
+.login-card button { width: 100%; min-height: 48px; margin-top: 8px; font-size: 15px; }
 
-/* ---------- Панель администратора ---------- */
-
+/* Административные страницы */
 .admin-container {
     width: 100%;
-    max-width: 1100px;
-
+    max-width: var(--container);
     margin: 0 auto;
     padding: 48px 24px;
 }
-
-.admin-header {
+.admin-header, .students-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-
     gap: 20px;
-    margin-bottom: 32px;
 }
-
-.admin-header h1 {
-    font-size: 30px;
-    font-weight: 700;
-    letter-spacing: -0.8px;
-
-    color: var(--color-text);
-}
-
-.logout-button {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-
-    padding: 10px 18px;
-
-    background-color: var(--color-primary-light);
-    color: var(--color-primary);
-
-    border: 1px solid #C9DFD8;
-    border-radius: 10px;
-
-    text-decoration: none;
+.admin-header { margin-bottom: 32px; }
+.admin-header h1 { font-size: 30px; letter-spacing: -.8px; }
+.admin-header p, .students-header p {
+    color: var(--text-muted);
     font-size: 14px;
-    font-weight: 600;
-
-    transition: background-color 0.2s ease;
 }
+.admin-header p { margin-top: 4px; }
+.welcome-card { padding: 32px; border-radius: var(--radius-card); }
+.welcome-card h2 { margin-bottom: 12px; font-size: 22px; }
+.welcome-card p { color: var(--text-muted); line-height: 1.7; }
 
-.logout-button:hover {
-    background-color: #D2E6DF;
-}
-
-.welcome-card {
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-
-    padding: 32px;
-
-    box-shadow: var(--shadow-card);
-}
-
-.welcome-card h2 {
-    font-size: 22px;
-    font-weight: 700;
-    color: var(--color-text);
-
+/* Список учеников */
+.students-section { margin-top: 32px; }
+.students-header { margin-bottom: 20px; }
+.students-header h2 { font-size: 24px; }
+.add-student-button { flex-shrink: 0; }
+.student-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
     margin-bottom: 12px;
+    padding: 20px 24px;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--surface);
+    color: inherit;
+    text-decoration: none;
+    transition: transform var(--ease), box-shadow var(--ease), border-color var(--ease);
 }
-
-.welcome-card p {
-    font-size: 15px;
-    line-height: 1.7;
-    color: var(--color-text-secondary);
+a.student-card:hover {
+    transform: translateY(-2px);
+    border-color: var(--olive);
+    box-shadow: var(--shadow);
 }
-
-/* ---------- Универсальные элементы ---------- */
-
-button,
-input {
-    font-family: inherit;
+.student-card h3 { font-size: 17px; }
+.student-card p { color: var(--text-muted); font-size: 14px; }
+.student-id { color: var(--olive); font-size: 14px; font-weight: 600; }
+.student-arrow { color: var(--primary); font-size: 22px; }
+.empty-students {
+    padding: 32px;
+    border: 1px dashed var(--border);
+    border-radius: 16px;
+    background: rgba(255, 254, 250, .65);
+    text-align: center;
 }
+.empty-students p { margin-top: 6px; color: var(--text-muted); }
 
-button:focus-visible,
-a:focus-visible,
-input:focus-visible {
-    outline: 3px solid rgba(23, 107, 104, 0.25);
-    outline-offset: 3px;
-}
-
-/* ---------- Адаптация под мобильные устройства ---------- */
-
-@media (max-width: 600px) {
-
-    .main-card {
-        padding: 42px 24px;
-        border-radius: 22px;
-    }
-
-    .main-card h1 {
-        font-size: 28px;
-    }
-
-    .main-card p {
-        font-size: 15px;
-    }
-
-    .login-card {
-        padding: 30px 24px;
-    }
-
-    .login-card h1 {
-        font-size: 25px;
-    }
-
-    .admin-container {
-        padding: 28px 16px;
-    }
-
-    .admin-header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .admin-header h1 {
-        font-size: 25px;
-    }
-
-    .welcome-card {
-        padding: 24px;
-    }
-}
-
-/* ---------- Управление учениками ---------- */
-
-.students-section {
-    margin-top: 32px;
-}
-
-.students-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 20px;
-    margin-bottom: 20px;
-}
-
-.students-header h2 {
-    font-size: 24px;
-    color: var(--color-text);
-}
-
-.students-header p {
-    color: var(--color-text-secondary);
-    font-size: 14px;
-}
-
-.add-student-button {
-    padding: 12px 20px;
-    background-color: var(--color-primary);
-    color: #FFFFFF;
-    border: none;
-    border-radius: 10px;
-    font-size: 14px;
-    font-weight: 600;
-    cursor: pointer;
-    transition: background-color 0.2s ease;
-}
-
-.add-student-button:hover {
-    background-color: var(--color-primary-hover);
-}
-
+/* Формы создания ученика и программы */
 .student-form-container {
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
-    padding: 28px;
-    margin-bottom: 24px;
-    box-shadow: var(--shadow-card);
-}
-
-.student-form-container h3 {
-    margin-bottom: 20px;
-    font-size: 20px;
-}
-
-.student-form-container form {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 20px;
+    margin-top: 24px;
+    padding: 28px;
+    border-radius: var(--radius-card);
 }
-
-.student-form-container label {
-    font-size: 14px;
-    font-weight: 600;
-    margin-top: 8px;
+.student-form-container h2, .student-form-container h3 {
+    margin: 0;
+    font-size: 20px;
 }
-
-.student-form-container input {
-    width: 100%;
-    padding: 12px 14px;
-    background-color: #FBF9F4;
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-input);
-    font-size: 15px;
-    color: var(--color-text);
-    outline: none;
+.student-form-container form { gap: 10px; }
+.student-form-container label { margin-top: 8px; }
+.student-form-container .form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
-
-.student-form-container input:focus {
-    border-color: var(--color-primary);
-    box-shadow: 0 0 0 3px rgba(23, 107, 104, 0.11);
-}
-
+.student-form-container textarea { min-height: 110px; resize: vertical; }
+.student-form-container button { align-self: flex-start; margin-top: 8px; }
 .student-form-actions {
     display: flex;
+    flex-wrap: wrap;
+    align-items: center;
     gap: 12px;
     margin-top: 18px;
 }
 
-.cancel-button {
-    padding: 12px 20px;
-    background-color: var(--color-surface-soft);
-    color: var(--color-text);
-    border: 1px solid var(--color-border);
-    border-radius: 10px;
-    font-size: 14px;
-    cursor: pointer;
-}
-
-.student-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-    padding: 20px 24px;
-    margin-bottom: 12px;
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 16px;
-}
-
-.student-card h3 {
-    font-size: 17px;
-    color: var(--color-text);
-}
-
-.student-card p {
-    font-size: 14px;
-    color: var(--color-text-secondary);
-}
-
-.student-id {
-    color: var(--color-olive);
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.empty-students {
-    padding: 32px;
-    text-align: center;
-    background-color: var(--color-surface);
-    border: 1px dashed var(--color-border);
-    border-radius: 16px;
-}
-
-.empty-students p {
-    color: var(--color-text-secondary);
-    margin-top: 6px;
-}
-
-@media (max-width: 600px) {
-    .students-header {
-        align-items: flex-start;
-        flex-direction: column;
-    }
-
-    .student-form-actions {
-        flex-direction: column;
-    }
-}
-
-/* ---------- Профиль ученика ---------- */
-
-.student-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 16px;
-
-    padding: 20px 24px;
-    margin-bottom: 12px;
-
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 16px;
-
-    text-decoration: none;
-    color: inherit;
-
-    transition: transform 0.2s ease,
-                box-shadow 0.2s ease,
-                border-color 0.2s ease;
-}
-
-.student-card:hover {
-    transform: translateY(-2px);
-    box-shadow: var(--shadow-card);
-    border-color: var(--color-olive);
-}
-
-.student-arrow {
-    font-size: 22px;
-    color: var(--color-primary);
-}
-
+/* Профиль ученика */
 .student-profile-card {
-    background-color: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: var(--radius-card);
     padding: 36px;
-    box-shadow: var(--shadow-card);
+    border-radius: var(--radius-card);
 }
-
 .student-profile-heading {
     display: flex;
     align-items: center;
     gap: 20px;
     padding-bottom: 28px;
-    border-bottom: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--border);
 }
-
 .student-avatar {
-    width: 64px;
-    height: 64px;
-    flex-shrink: 0;
-
     display: flex;
+    flex: 0 0 64px;
     align-items: center;
     justify-content: center;
-
-    background-color: var(--color-primary-light);
-    color: var(--color-primary);
-
+    height: 64px;
     border-radius: 20px;
+    background: var(--primary-light);
+    color: var(--primary);
     font-size: 26px;
     font-weight: 700;
 }
-
-.student-profile-heading h2 {
-    font-size: 26px;
-    color: var(--color-text);
-}
-
-.student-profile-heading p {
-    color: var(--color-text-secondary);
-    font-size: 14px;
-}
-
+.student-profile-heading h2 { font-size: 26px; }
+.student-profile-heading p { color: var(--text-muted); font-size: 14px; }
 .student-profile-details {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 24px;
     padding-top: 28px;
 }
+.profile-detail { display: flex; flex-direction: column; gap: 6px; min-width: 0; }
+.profile-detail span { color: var(--text-muted); font-size: 13px; }
+.profile-detail strong { overflow-wrap: anywhere; font-size: 16px; }
 
-.profile-detail {
-    display: flex;
-    flex-direction: column;
-    gap: 6px;
-}
+/* Переход к программе */
+.open-program-button { min-height: 44px; padding: 11px 18px; }
 
-.profile-detail span {
-    font-size: 13px;
-    color: var(--color-text-secondary);
-}
-
-.profile-detail strong {
-    font-size: 16px;
-    color: var(--color-text);
-    overflow-wrap: anywhere;
-}
-
+/* Адаптивность */
 @media (max-width: 600px) {
-    .student-profile-card {
-        padding: 24px;
+    .main-card { padding: 42px 24px; border-radius: var(--radius-card); }
+    .main-card h1 { font-size: 28px; letter-spacing: -.7px; }
+    .main-card p { font-size: 15px; }
+    .login-card { padding: 30px 24px; }
+    .login-card h1 { font-size: 25px; }
+    .admin-container { padding: 28px 16px; }
+    .admin-header, .students-header { align-items: flex-start; flex-direction: column; }
+    .admin-header h1 { font-size: 25px; }
+    .welcome-card { padding: 24px; }
+    .student-card { align-items: flex-start; padding: 18px; }
+    .student-form-container { padding: 22px; }
+    .student-form-actions { align-items: stretch; flex-direction: column; }
+    .student-form-actions > * { width: 100%; }
+    .student-form-container button { align-self: stretch; }
+    .student-profile-card { padding: 24px; }
+    .student-profile-details { grid-template-columns: 1fr; }
+    .student-profile-heading h2 { font-size: 22px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        scroll-behavior: auto !important;
+        transition-duration: .01ms !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
     }
-
-    .student-profile-details {
-        grid-template-columns: 1fr;
-    }
-
-    .student-profile-heading h2 {
-        font-size: 22px;
-    }
-}
-
-
-
-
-/* Форма создания программы обучения */
-
-.student-form-container {
-    display: flex;
-    flex-direction: column;
-    gap: 20px;
-    margin-top: 24px;
-}
-
-.student-form-container h3 {
-    margin: 0;
-    color: #493B35;
-    font-size: 20px;
-}
-
-.student-form-container .form-group {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-}
-
-.student-form-container label {
-    color: #493B35;
-    font-size: 14px;
-    font-weight: 600;
-}
-
-.student-form-container input,
-.student-form-container textarea {
-    width: 100%;
-    box-sizing: border-box;
-    padding: 13px 15px;
-    border: 1px solid #E7DED0;
-    border-radius: 10px;
-    background: #FFFEFA;
-    color: #493B35;
-    font: inherit;
-    font-size: 14px;
-    outline: none;
-    transition: border-color 0.2s ease;
-}
-
-.student-form-container input:focus,
-.student-form-container textarea:focus {
-    border-color: #176B68;
-}
-
-.student-form-container textarea {
-    min-height: 110px;
-    resize: vertical;
-}
-
-.student-form-container button {
-    align-self: flex-start;
-}
-
-
-/* Кнопка открытия программы */
-
-.open-program-button {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 12px 18px;
-
-    background-color: #176B68;
-    color: #FFFEFA;
-
-    border-radius: 10px;
-    text-decoration: none;
-    font-weight: 600;
-    font-size: 14px;
-
-    transition: background-color 0.2s ease;
-}
-
-.open-program-button:hover {
-    background-color: #125653;
 }

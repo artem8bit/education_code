@@ -1,0 +1,91 @@
+
+{% extends "base.html" %}
+
+{% block title %}Добавление ученика{% endblock %}
+
+{% block content %}
+
+<main class="admin-container">
+
+    <header class="admin-header">
+        <div>
+            <h1>Новый ученик</h1>
+            <p>Создание учётной записи</p>
+        </div>
+
+        <a href="{{ url_for('admin.admin') }}" class="logout-button">
+            Назад
+        </a>
+    </header>
+
+    {% with messages = get_flashed_messages() %}
+        {% if messages %}
+            {% for message in messages %}
+                <div class="flash-message">
+                    {{ message }}
+                </div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+
+    <section class="students-section">
+
+        <div class="student-form-container">
+            <h2>Данные ученика</h2>
+
+            <form
+                method="POST"
+                action="{{ url_for('students.add_student') }}"
+                autocomplete="off"
+            >
+
+                <label for="student-name">Имя ученика</label>
+                <input
+                    type="text"
+                    id="student-name"
+                    name="name"
+                    placeholder="Например, Александр"
+                    required
+                >
+
+                <label for="student-username">Логин</label>
+                <input
+                    type="text"
+                    id="student-username"
+                    name="username"
+                    placeholder="Придумай логин"
+                    autocomplete="off"
+                    required
+                >
+
+                <label for="student-password">Пароль</label>
+                <input
+                    type="password"
+                    id="student-password"
+                    name="password"
+                    minlength="12"
+                    placeholder="Минимум 12 символов"
+                    autocomplete="new-password"
+                    required
+                >
+
+                <div class="student-form-actions">
+
+                    <button type="submit" class="add-student-button">
+                        Создать ученика
+                    </button>
+
+                    <a href="{{ url_for('admin.admin') }}" class="cancel-button">
+                        Отмена
+                    </a>
+
+                </div>
+
+            </form>
+        </div>
+
+    </section>
+
+</main>
+
+{% endblock %}

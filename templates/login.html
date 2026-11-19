@@ -1,49 +1,53 @@
 
-<!DOCTYPE html>
-<html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Вход в систему</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
-</head>
-<body>
+{% extends "base.html" %}
 
-    <main class="login-container">
-        <div class="login-card">
-            <h1>Вход в систему</h1>
-            <p>Введите свои учётные данные</p>
+{% block title %}Вход в систему{% endblock %}
 
-            {% with messages = get_flashed_messages() %}
-                {% if messages %}
-                    {% for message in messages %}
-                        <div class="error-message">{{ message }}</div>
-                    {% endfor %}
-                {% endif %}
-            {% endwith %}
+{% block content %}
 
-            <form method="POST">
-                <label for="username">Логин</label>
-                <input
-                    type="text"
-                    id="username"
-                    name="username"
-                    required
-                >
+<main class="login-container">
+    <div class="login-card">
 
-                <label for="password">Пароль</label>
-                <input
-                    type="password"
-                    id="password"
-                    name="password"
-                    required
-                >
+        <h1>Вход в систему</h1>
+        <p>Введите свои учётные данные</p>
 
-                <button type="submit">Войти</button>
-            </form>
-        </div>
-    </main>
-    Логин: abodunov
-    Пароль (минимум 12 символов): www123232qwe
-</body>
-</html>
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div class="error-message">{{ message }}</div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST" action="{{ url_for('auth.login') }}" autocomplete="on">
+
+            <label for="username">Логин</label>
+            <input
+                type="text"
+                id="username"
+                name="username"
+                autocomplete="username"
+                required
+            >
+
+            <label for="password">Пароль</label>
+            <input
+                type="password"
+                id="password"
+                name="password"
+                autocomplete="current-password"
+                required
+            >
+
+            <button type="submit">Войти</button>
+
+        </form>
+
+    </div>
+</main>
+
+{% endblock %}
+
+
+<!-- Логин: abodunov
+    Пароль: www123232qwe -->
